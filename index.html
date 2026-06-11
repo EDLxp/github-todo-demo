@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Todo Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <p class="eyebrow">GitHub Learning Project</p>
+        <h1>我的待办清单</h1>
+        <p class="intro">用一个小网页练习 Git 和 GitHub：提交、分支、合并和发布。</p>
+      </section>
+
+      <form class="todo-form" id="todo-form">
+        <label for="todo-input">新任务</label>
+        <div class="input-row">
+          <input id="todo-input" type="text" placeholder="例如：创建第一个 GitHub 仓库" autocomplete="off" />
+          <button type="submit">添加</button>
+        </div>
+      </form>
+
+      <section class="todo-panel">
+        <div class="panel-header">
+          <h2>任务列表</h2>
+          <span id="task-count">0 个任务</span>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+        <p id="empty-state" class="empty-state">还没有任务，先添加一个吧。</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
