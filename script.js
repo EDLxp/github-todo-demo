@@ -4,7 +4,27 @@ const list = document.querySelector("#todo-list");
 const emptyState = document.querySelector("#empty-state");
 const taskCount = document.querySelector("#task-count");
 
-let todos = [];
+const STORAGE_KEY = "github-todo-demo.todos";
+
+function loadTodos() {
+  const savedTodos = localStorage.getItem(STORAGE_KEY);
+
+  if (!savedTodos) {
+    return [];
+  }
+
+  try {
+    return JSON.parse(savedTodos);
+  } catch {
+    return [];
+  }
+}
+
+function saveTodos() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}
+
+let todos = loadTodos();
 
 function renderTodos() {
   list.innerHTML = "";
@@ -33,16 +53,19 @@ function renderTodos() {
 
 function addTodo(text) {
   todos.push({ text, done: false });
+  saveTodos();
   renderTodos();
 }
 
 function toggleTodo(index) {
   todos[index].done = !todos[index].done;
+  saveTodos();
   renderTodos();
 }
 
 function deleteTodo(index) {
   todos.splice(index, 1);
+  saveTodos();
   renderTodos();
 }
 
